@@ -1,0 +1,36 @@
+
+Options: -I 100 -K 0 -S 7 
+
+=== Classifier model (full training set) ===
+
+RandomForest
+
+Bagging with 100 iterations and base learner
+
+weka.classifiers.trees.RandomTree -K 0 -M 1.0 -V 0.001 -S 7 -do-not-check-capabilities
+
+Time taken to build model: 1.27 seconds
+
+Time taken to test model on training data: 0.11 seconds
+
+=== Error on training data ===
+
+Correlation coefficient                  0.9914
+Mean absolute error                      0.5537
+Root mean squared error                  0.8025
+Relative absolute error                 16.1484 %
+Root relative squared error             17.5378 %
+Total Number of Instances              395     
+
+Time taken to perform cross-validation: 1.81 seconds
+
+
+=== Cross-validation ===
+
+Correlation coefficient                  0.9012
+Mean absolute error                      1.4845
+Root mean squared error                  2.1664
+Relative absolute error                 42.9663 %
+Root relative squared error             47.1047 %
+Total Number of Instances              395     
+

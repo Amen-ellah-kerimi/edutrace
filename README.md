@@ -40,8 +40,9 @@ EduTrace is a reproducible machine-learning study of student academic performanc
 
 ## Required Weka workflow (Ubuntu/WSL)
     bash scripts/bootstrap_weka_ubuntu.sh
-    bash scripts/run_weka_experiments.sh
-    .venv/bin/python scripts/plot_weka_results.py
+    bash scripts/run_weka_repeated_cv.sh
+
+This runs three 10-fold cross-validation repetitions (seeds 1, 7, 42), aggregates mean ± standard deviation, and regenerates the comparison charts.
 
 See [Weka experiment instructions](experiments/weka/README.md) and [Weka result interpretation](reports/tables/weka_results_summary.md).
 

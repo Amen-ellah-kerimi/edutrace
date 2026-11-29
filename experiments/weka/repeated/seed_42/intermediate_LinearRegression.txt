@@ -1,0 +1,49 @@
+
+=== Classifier model (full training set) ===
+
+
+Linear Regression Model
+
+G3 =
+
+     -0.6364 * school=GP +
+     -0.3702 * age +
+      0.4891 * address=U +
+     -0.1853 * Fedu +
+      0.7197 * Mjob=other,services,teacher,health +
+      0.9193 * reason=other +
+     -0.3291 * failures +
+     -0.9194 * schoolsup=no +
+      0.4601 * paid=yes +
+      0.8635 * romantic=no +
+      0.2192 * famrel +
+      0.212  * Walc +
+      0.0512 * absences +
+      1.1014 * G1 +
+      3.0155
+
+Time taken to build model: 0.96 seconds
+
+Time taken to test model on training data: 0.01 seconds
+
+=== Error on training data ===
+
+Correlation coefficient                  0.8332
+Mean absolute error                      1.856 
+Root mean squared error                  2.5303
+Relative absolute error                 54.1257 %
+Root relative squared error             55.2994 %
+Total Number of Instances              395     
+
+Time taken to perform cross-validation: 0.33 seconds
+
+
+=== Cross-validation ===
+
+Correlation coefficient                  0.7878
+Mean absolute error                      2.0855
+Root mean squared error                  2.8274
+Relative absolute error                 60.6884 %
+Root relative squared error             61.6115 %
+Total Number of Instances              395     
+

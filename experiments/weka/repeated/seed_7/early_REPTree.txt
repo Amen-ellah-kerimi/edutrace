@@ -1,0 +1,66 @@
+
+Options: -S 7 
+
+=== Classifier model (full training set) ===
+
+
+REPTree
+============
+
+failures < 0.5
+|   Mjob = at_home : 9.59 (29/20.13) [15/20.51]
+|   Mjob = health
+|   |   guardian = mother
+|   |   |   studytime < 2.5
+|   |   |   |   health < 3.5 : 13.5 (3/0.67) [3/9.67]
+|   |   |   |   health >= 3.5
+|   |   |   |   |   reason = course : 12.5 (2/0.25) [0/0]
+|   |   |   |   |   reason = other : 12 (1/0) [1/4]
+|   |   |   |   |   reason = home : 11.33 (3/0.22) [0/0]
+|   |   |   |   |   reason = reputation : 8.5 (1/0) [1/1]
+|   |   |   studytime >= 2.5 : 16.2 (5/3.76) [0/0]
+|   |   guardian = father
+|   |   |   Walc < 2.5 : 15.75 (2/0.25) [2/7.25]
+|   |   |   Walc >= 2.5 : 11.75 (3/2) [1/9]
+|   |   guardian = other : 0 (1/0) [0/0]
+|   Mjob = other
+|   |   sex = F : 9.86 (39/12.34) [25/20.65]
+|   |   sex = M : 12.17 (34/8.05) [13/7.06]
+|   Mjob = services
+|   |   Fjob = teacher : 16 (3/4.67) [2/6.5]
+|   |   Fjob = other : 12.53 (21/14.85) [11/26.9]
+|   |   Fjob = services : 11.81 (17/14.53) [14/18.89]
+|   |   Fjob = health : 11 (2/9) [1/0]
+|   |   Fjob = at_home : 5.5 (2/30.25) [0/0]
+|   Mjob = teacher : 11.33 (35/20.69) [20/12.7]
+failures >= 0.5
+|   absences < 1 : 2.27 (19/21.99) [7/9.64]
+|   absences >= 1 : 9.54 (41/4.94) [16/14.8]
+
+Size of the tree : 30
+
+Time taken to build model: 0.82 seconds
+
+Time taken to test model on training data: 0.01 seconds
+
+=== Error on training data ===
+
+Correlation coefficient                  0.5916
+Mean absolute error                      2.7437
+Root mean squared error                  3.6889
+Relative absolute error                 80.0144 %
+Root relative squared error             80.6204 %
+Total Number of Instances              395     
+
+Time taken to perform cross-validation: 0.17 seconds
+
+
+=== Cross-validation ===
+
+Correlation coefficient                  0.448 
+Mean absolute error                      3.0645
+Root mean squared error                  4.1347
+Relative absolute error                 88.6982 %
+Root relative squared error             89.9011 %
+Total Number of Instances              395     
+

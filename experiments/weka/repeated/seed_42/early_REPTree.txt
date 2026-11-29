@@ -1,0 +1,64 @@
+
+Options: -S 42 
+
+=== Classifier model (full training set) ===
+
+
+REPTree
+============
+
+failures < 0.5
+|   Mjob = at_home
+|   |   Fjob = teacher : 3 (2/9) [0/0]
+|   |   Fjob = other : 8.91 (14/7.54) [9/40.03]
+|   |   Fjob = services
+|   |   |   reason = course : 11.13 (6/6.58) [2/10.25]
+|   |   |   reason = other : 10 (2/4) [0/0]
+|   |   |   reason = home : 0 (1/0) [0/0]
+|   |   |   reason = reputation : 6 (0/0) [1/10.38]
+|   |   Fjob = health : 10 (1/0) [0/0]
+|   |   Fjob = at_home : 14.33 (4/10.25) [2/1.25]
+|   Mjob = health
+|   |   guardian = mother
+|   |   |   address = U
+|   |   |   |   health < 4.5
+|   |   |   |   |   Fedu < 3.5 : 14.71 (2/0) [5/13.2]
+|   |   |   |   |   Fedu >= 3.5 : 13.75 (2/0) [2/6.5]
+|   |   |   |   health >= 4.5 : 12.67 (6/1.56) [0/0]
+|   |   |   address = R : 9.33 (2/2.25) [1/0.25]
+|   |   guardian = father : 13.75 (7/7.63) [1/0.08]
+|   |   guardian = other : 0 (1/0) [0/0]
+|   Mjob = other : 10.84 (77/14.84) [34/10.67]
+|   Mjob = services : 12.21 (44/19.21) [29/19.73]
+|   Mjob = teacher : 11.33 (37/14.02) [18/26.59]
+failures >= 0.5
+|   absences < 1 : 2.27 (20/17.33) [6/20.12]
+|   absences >= 1 : 9.54 (35/9.79) [22/2.99]
+
+Size of the tree : 28
+
+Time taken to build model: 0.86 seconds
+
+Time taken to test model on training data: 0.01 seconds
+
+=== Error on training data ===
+
+Correlation coefficient                  0.5881
+Mean absolute error                      2.7627
+Root mean squared error                  3.7009
+Relative absolute error                 80.5694 %
+Root relative squared error             80.8819 %
+Total Number of Instances              395     
+
+Time taken to perform cross-validation: 0.17 seconds
+
+
+=== Cross-validation ===
+
+Correlation coefficient                  0.4066
+Mean absolute error                      3.1465
+Root mean squared error                  4.2126
+Relative absolute error                 91.5644 %
+Root relative squared error             91.7974 %
+Total Number of Instances              395     
+

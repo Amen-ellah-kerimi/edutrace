@@ -14,9 +14,13 @@ class ProjectStructureTests(unittest.TestCase):
             "scripts/download_data.py",
             "scripts/audit_dataset.py",
             "scripts/run_weka_experiments.sh",
+            "scripts/run_weka_repeated_cv.sh",
+            "scripts/aggregate_weka_repeats.py",
             "scripts/summarize_weka_results.py",
             "experiments/weka/README.md",
             "experiments/weka/results.csv",
+            "experiments/weka/results_aggregated.csv",
+            "reports/tables/weka_results_summary.md",
         ]:
             with self.subTest(path=relative):
                 self.assertTrue((ROOT / relative).is_file())

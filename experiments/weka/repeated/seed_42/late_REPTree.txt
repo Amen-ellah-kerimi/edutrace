@@ -1,0 +1,66 @@
+
+Options: -S 42 
+
+=== Classifier model (full training set) ===
+
+
+REPTree
+============
+
+G2 < 10.5
+|   G2 < 7.5
+|   |   absences < 1 : 0.73 (23/6.22) [7/0.91]
+|   |   absences >= 1
+|   |   |   G2 < 6.5 : 5.8 (17/0.48) [3/2.66]
+|   |   |   G2 >= 6.5
+|   |   |   |   age < 16.5 : 6.17 (4/0.69) [2/0.06]
+|   |   |   |   age >= 16.5 : 8.13 (4/0.5) [4/0.25]
+|   G2 >= 7.5
+|   |   absences < 1 : 6.13 (20/17.89) [11/31.17]
+|   |   absences >= 1
+|   |   |   G2 < 9.5 : 8.9 (38/1.19) [24/0.94]
+|   |   |   G2 >= 9.5 : 10.2 (19/0.55) [16/0.32]
+G2 >= 10.5
+|   G2 < 13.5
+|   |   G2 < 12.5 : 11.47 (48/0.9) [28/1.12]
+|   |   G2 >= 12.5
+|   |   |   Fjob = teacher : 14.5 (1/0) [1/1]
+|   |   |   Fjob = other
+|   |   |   |   Walc < 1.5 : 13.57 (5/0.24) [2/0.36]
+|   |   |   |   Walc >= 1.5 : 12.75 (9/0.4) [7/0.78]
+|   |   |   Fjob = services : 13 (7/0.41) [1/1.31]
+|   |   |   Fjob = health : 13.33 (3/0.22) [0/0]
+|   |   |   Fjob = at_home : 13 (0/0) [1/0.03]
+|   G2 >= 13.5
+|   |   G2 < 16.5
+|   |   |   G2 < 14.5 : 14.13 (17/0.26) [6/0.7]
+|   |   |   G2 >= 14.5 : 15.51 (35/0.65) [12/0.26]
+|   |   G2 >= 16.5 : 18.2 (13/0.33) [7/0.99]
+
+Size of the tree : 30
+
+Time taken to build model: -2.81 seconds
+
+Time taken to test model on training data: 0.01 seconds
+
+=== Error on training data ===
+
+Correlation coefficient                  0.9339
+Mean absolute error                      1.0088
+Root mean squared error                  1.6363
+Relative absolute error                 29.4206 %
+Root relative squared error             35.7621 %
+Total Number of Instances              395     
+
+Time taken to perform cross-validation: 0.16 seconds
+
+
+=== Cross-validation ===
+
+Correlation coefficient                  0.8822
+Mean absolute error                      1.1574
+Root mean squared error                  2.1786
+Relative absolute error                 33.6826 %
+Root relative squared error             47.4747 %
+Total Number of Instances              395     
+

@@ -1,0 +1,85 @@
+
+Options: -S 7 
+
+=== Classifier model (full training set) ===
+
+
+REPTree
+============
+
+G1 < 10.5
+|   absences < 1
+|   |   romantic = no
+|   |   |   G1 < 7.5 : 2 (10/17.64) [7/11.56]
+|   |   |   G1 >= 7.5
+|   |   |   |   age < 17.5
+|   |   |   |   |   internet = no : 4.67 (2/1) [1/49]
+|   |   |   |   |   internet = yes : 10.64 (8/1.11) [3/1.43]
+|   |   |   |   age >= 17.5 : 0 (2/0) [2/0]
+|   |   romantic = yes
+|   |   |   G1 < 9.5
+|   |   |   |   Mjob = at_home : 0 (6/0) [1/0]
+|   |   |   |   Mjob = health : 1.62 (0/0) [0/0]
+|   |   |   |   Mjob = other : 3.09 (8/13.86) [3/27.52]
+|   |   |   |   Mjob = services : 0 (2/0) [0/0]
+|   |   |   |   Mjob = teacher : 0 (1/0) [0/0]
+|   |   |   G1 >= 9.5 : 7 (4/16.5) [0/0]
+|   absences >= 1
+|   |   G1 < 7.5 : 7.1 (33/2.21) [7/5.9]
+|   |   G1 >= 7.5
+|   |   |   G1 < 9.5
+|   |   |   |   absences < 9 : 9.22 (25/1.68) [12/2.02]
+|   |   |   |   absences >= 9 : 8.13 (9/0.77) [6/1.29]
+|   |   |   G1 >= 9.5
+|   |   |   |   age < 15.5 : 11.5 (8/2.98) [2/1.39]
+|   |   |   |   age >= 15.5
+|   |   |   |   |   guardian = mother : 10.05 (10/1) [11/1.55]
+|   |   |   |   |   guardian = father : 10.5 (5/0.16) [3/3.71]
+|   |   |   |   |   guardian = other : 7.5 (1/0) [1/1]
+G1 >= 10.5
+|   G1 < 14.5
+|   |   G1 < 11.5
+|   |   |   Fjob = teacher : 11.25 (4/3.69) [0/0]
+|   |   |   Fjob = other : 11.28 (13/2.79) [5/1.87]
+|   |   |   Fjob = services : 10.46 (8/1.75) [5/0.25]
+|   |   |   Fjob = health : 12 (2/4) [0/0]
+|   |   |   Fjob = at_home : 5.5 (2/30.25) [0/0]
+|   |   G1 >= 11.5 : 12.8 (64/2.3) [34/7.38]
+|   G1 >= 14.5
+|   |   G1 < 16.5
+|   |   |   Mjob = at_home : 14.4 (4/0.19) [1/3.06]
+|   |   |   Mjob = health : 15.2 (4/0) [1/1]
+|   |   |   Mjob = other
+|   |   |   |   age < 18.5 : 14.56 (4/0.25) [5/1.05]
+|   |   |   |   age >= 18.5 : 12.5 (2/0.25) [0/0]
+|   |   |   Mjob = services : 16.4 (8/2) [7/2.25]
+|   |   |   Mjob = teacher : 15.5 (3/0.22) [7/1.73]
+|   |   G1 >= 16.5 : 17.74 (11/1.45) [8/1.88]
+
+Size of the tree : 49
+
+Time taken to build model: 0.81 seconds
+
+Time taken to test model on training data: 0.01 seconds
+
+=== Error on training data ===
+
+Correlation coefficient                  0.9106
+Mean absolute error                      1.3399
+Root mean squared error                  1.8908
+Relative absolute error                 39.0768 %
+Root relative squared error             41.3235 %
+Total Number of Instances              395     
+
+Time taken to perform cross-validation: 0.16 seconds
+
+
+=== Cross-validation ===
+
+Correlation coefficient                  0.7892
+Mean absolute error                      1.9964
+Root mean squared error                  2.8147
+Relative absolute error                 57.7836 %
+Root relative squared error             61.2003 %
+Total Number of Instances              395     
+
