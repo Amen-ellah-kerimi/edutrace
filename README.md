@@ -12,31 +12,38 @@ EduTrace is a reproducible machine-learning study of student academic performanc
 ## Current scope
 - Primary dataset: Mathematics (student-mat.csv, 395 observations).
 - Target: G3 regression.
-- Core models: Linear Regression, REPTree, Random Forest.
-- Supporting analysis: descriptive statistics, feature-group ablation, and a carefully validated K-Means experiment.
-- Evaluation: MAE, RMSE and R², with identical data partitions for fair comparisons.
+- Required Weka models: LinearRegression, REPTree, RandomForest.
+- Prediction stages: early (no G1/G2), intermediate (+G1), late (+G1/G2).
+- Evaluation baseline: 10-fold cross-validation in Weka.
+- Supporting analysis: descriptive statistics, feature-group ablation, and a carefully validated K-Means experiment (optional).
 - Portuguese dataset and additional algorithms are optional extensions.
 
 ## Repository layout
-- data/raw/: original downloaded data; never edit these files.
+- data/raw/: extracted source data; never edit these files.
 - data/processed/: generated, reproducible derivatives.
 - docs/: dataset dictionary, methodology and decisions.
 - src/edutrace/: reusable analysis and ML code.
-- scripts/: command-line entry points.
+- scripts/: command-line entry points, Weka setup and experiment runners.
 - notebooks/: exploratory work only; final results should be reproducible from scripts.
-- experiments/: experiment configuration and result records.
+- experiments/weka/: Weka stage datasets, raw outputs, metadata and summary CSV.
 - reports/: generated tables, figures and final report material.
 
-## Quick start
+## Quick start — Python preparation
     python3 -m venv .venv
     source .venv/bin/activate
     python -m pip install --upgrade pip
     pip install -r requirements.txt
-    python scripts/download_data.py
     python scripts/audit_dataset.py
     python scripts/visualize_dataset.py
     python scripts/run_baselines.py
     python scripts/summarize_baselines.py
+
+## Required Weka workflow (Ubuntu/WSL)
+    bash scripts/bootstrap_weka_ubuntu.sh
+    bash scripts/run_weka_experiments.sh
+    .venv/bin/python scripts/plot_weka_results.py
+
+See [Weka experiment instructions](experiments/weka/README.md) and [Weka result interpretation](reports/tables/weka_results_summary.md).
 
 ## Methodological safeguards
 - G1 and G2 are not automatically considered leakage. They are unavailable for early prediction, but legitimate predictors for later prediction.

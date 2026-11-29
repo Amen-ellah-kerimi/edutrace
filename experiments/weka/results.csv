@@ -1,0 +1,10 @@
+stage,classifier,correlation_coefficient,mae,rmse,validation,seed
+early,LinearRegression,0.298,3.4633,4.4936,10-fold cross-validation,1
+early,REPTree,0.4274,3.135,4.1637,10-fold cross-validation,1
+early,RandomForest,0.4416,3.1321,4.1183,10-fold cross-validation,1
+intermediate,LinearRegression,0.791,2.086,2.8107,10-fold cross-validation,1
+intermediate,REPTree,0.8113,1.8936,2.7115,10-fold cross-validation,1
+intermediate,RandomForest,0.8032,2.1822,2.9984,10-fold cross-validation,1
+late,LinearRegression,0.8996,1.3059,2.0017,10-fold cross-validation,1
+late,REPTree,0.89,1.1809,2.1147,10-fold cross-validation,1
+late,RandomForest,0.8998,1.5017,2.1908,10-fold cross-validation,1

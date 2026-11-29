@@ -1,0 +1,10 @@
+Weka version: 3.8.7
+Java: openjdk version "21.0.13.1" 2026-11-17
+Folds: 10
+Seed: 1
+Dataset: /home/amen/ws/mp_esrv_ws/ai_ws/edutrace/data/processed/student-mat.arff
+Target: G3 (numeric regression)
+Validation: Weka Evaluation cross-validation, 10 folds, seed 1
+LinearRegression: Weka defaults
+REPTree: -S 1
+RandomForest: -I 100 -K 0 -S 1

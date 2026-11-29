@@ -1,0 +1,76 @@
+
+Options: -S 1 
+
+=== Classifier model (full training set) ===
+
+
+REPTree
+============
+
+failures < 0.5
+|   Mjob = at_home
+|   |   Fjob = teacher : 3 (1/0) [1/36]
+|   |   Fjob = other
+|   |   |   goout < 2.5 : 11.86 (5/1.76) [2/11.14]
+|   |   |   goout >= 2.5 : 7.63 (11/10.79) [5/37.61]
+|   |   Fjob = services
+|   |   |   reason = course : 11.13 (5/7.76) [3/6.31]
+|   |   |   reason = other : 10 (2/4) [0/0]
+|   |   |   reason = home : 0 (1/0) [0/0]
+|   |   |   reason = reputation : 6 (0/0) [1/10.56]
+|   |   Fjob = health : 10 (1/0) [0/0]
+|   |   Fjob = at_home : 14.33 (4/0.69) [2/20.31]
+|   Mjob = health : 12.83 (15/6.33) [14/21.17]
+|   Mjob = other
+|   |   sex = F
+|   |   |   guardian = mother
+|   |   |   |   reason = course : 9.58 (10/7.61) [2/3.89]
+|   |   |   |   reason = other : 12.33 (2/2.25) [1/6.25]
+|   |   |   |   reason = home : 8.94 (13/9.15) [4/30.51]
+|   |   |   |   reason = reputation : 11.14 (11/7.6) [3/64.7]
+|   |   |   guardian = father
+|   |   |   |   reason = course : 12 (2/0.25) [2/1.25]
+|   |   |   |   reason = other : 8.5 (2/6.25) [0/0]
+|   |   |   |   reason = home : 8.67 (2/0) [1/16]
+|   |   |   |   reason = reputation : 12.8 (1/0) [4/9.5]
+|   |   |   guardian = other : 4 (4/16) [0/0]
+|   |   sex = M : 12.17 (32/8.44) [15/6.23]
+|   Mjob = services
+|   |   sex = F : 11.13 (27/21.45) [11/33.07]
+|   |   sex = M
+|   |   |   Walc < 1.5
+|   |   |   |   absences < 3 : 16.78 (7/1.39) [2/20.83]
+|   |   |   |   absences >= 3 : 12.8 (3/2) [2/2.5]
+|   |   |   Walc >= 1.5 : 12.05 (15/5.18) [6/14.03]
+|   Mjob = teacher : 11.33 (37/17.41) [18/18.22]
+failures >= 0.5
+|   absences < 1 : 2.27 (13/24.33) [13/16.1]
+|   absences >= 1 : 9.54 (37/7.11) [20/7.25]
+
+Size of the tree : 40
+
+Time taken to build model: -2.87 seconds
+
+Time taken to test model on training data: 0.01 seconds
+
+=== Error on training data ===
+
+Correlation coefficient                  0.6368
+Mean absolute error                      2.6531
+Root mean squared error                  3.5281
+Relative absolute error                 77.3728 %
+Root relative squared error             77.1066 %
+Total Number of Instances              395     
+
+Time taken to perform cross-validation: 0.16 seconds
+
+
+=== Cross-validation ===
+
+Correlation coefficient                  0.4274
+Mean absolute error                      3.135 
+Root mean squared error                  4.1637
+Relative absolute error                 91.1074 %
+Root relative squared error             90.6635 %
+Total Number of Instances              395     
+
