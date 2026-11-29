@@ -35,6 +35,7 @@ EduTrace is a reproducible machine-learning study of student academic performanc
     pip install -r requirements.txt
     python scripts/audit_dataset.py
     python scripts/visualize_dataset.py
+    python scripts/analyze_dataset.py
     python scripts/run_baselines.py
     python scripts/summarize_baselines.py
 
@@ -44,7 +45,7 @@ EduTrace is a reproducible machine-learning study of student academic performanc
 
 This runs three 10-fold cross-validation repetitions (seeds 1, 7, 42), aggregates mean ± standard deviation, and regenerates the comparison charts.
 
-See [Weka experiment instructions](experiments/weka/README.md) and [Weka result interpretation](reports/tables/weka_results_summary.md).
+See [Weka experiment instructions](experiments/weka/README.md), [Weka result interpretation](reports/tables/weka_results_summary.md), [exploratory analysis](reports/tables/exploratory_analysis.md), and the [full technical report](reports/project_report.md).
 
 ## Methodological safeguards
 - G1 and G2 are not automatically considered leakage. They are unavailable for early prediction, but legitimate predictors for later prediction.

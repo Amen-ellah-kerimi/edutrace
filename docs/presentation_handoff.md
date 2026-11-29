@@ -129,11 +129,18 @@ Values are mean ± sample standard deviation over the three seeds. MAE and RMSE 
 5. **A more complex model does not automatically win.** RandomForest does not dominate every stage or metric.
 6. The largest standard deviation in the aggregate table is late-stage REPTree RMSE (0.1170), so that result deserves a little extra caution.
 
-### Charts
+### Charts and exploratory analysis
 
-Use these existing figures in the presentation:
+Use these figures where they support the story:
+- [Final-grade distribution](../reports/figures/g3_distribution.png)
+- [Full numeric correlation matrix](../reports/figures/numeric_correlation_matrix.png)
+- [Numeric/ordinal feature associations with G3](../reports/figures/g3_numeric_feature_associations.png)
+- [Nominal feature associations with G3](../reports/figures/g3_categorical_associations.png)
 - [MAE comparison](../reports/figures/weka_mae.png)
 - [RMSE comparison](../reports/figures/weka_rmse.png)
+- [Prediction correlation comparison](../reports/figures/weka_correlation.png)
+
+For the full technical narrative, see [the project report](../reports/project_report.md). The detailed correlation methodology and data cautions are in [exploratory analysis](../reports/tables/exploratory_analysis.md).
 
 The charts compare all three models across early, intermediate and late prediction. Explain the axes and remind the audience that lower error is better.
 
@@ -173,7 +180,9 @@ bash scripts/run_weka_repeated_cv.sh
 - `experiments/weka/*.txt` and repeat folders — raw Weka logs.
 - `experiments/weka/run_metadata.txt` — recorded environment and options.
 - `reports/tables/weka_results_summary.md` — concise results analysis.
-- `reports/figures/weka_mae.png`, `weka_rmse.png` — presentation-ready charts.
+- `reports/figures/` — dataset exploration and Weka MAE/RMSE/correlation charts.
+- `reports/project_report.md` — full technical report.
+- `reports/tables/exploratory_analysis.md` — correlation and association analysis.
 
 Weka 3.8.7 is installed as a portable user-local distribution at `~/.local/share/weka/weka-3-8-7`; the machine's older system Weka 3.6.14 was not used for the final RandomForest regression experiments. The bootstrap script handles the portable setup and dependencies.
 
@@ -206,10 +215,7 @@ Do not spend the presentation reading every table cell. Highlight the trend acro
 
 ## 11. Project state and Git
 
-The work is committed locally on branch `main`:
-- `21007db` — initial project preparation.
-- `c98c1bd` — reproducible Weka regression experiments.
-- `b9439aa` — repeated Weka cross-validation across seeds.
+The work is committed locally on branch `main`; latest documentation changes may add a further commit after this handoff is refreshed.
 
 At the last check, the working tree was clean. No Git remote is configured, so the commits have not been pushed to a shared remote.
 
@@ -223,4 +229,4 @@ At the last check, the working tree was clean. No Git remote is configured, so t
 - Project overview: [README](../README.md)
 
 ---
-**Status:** Weka implementation, repeated evaluation, results aggregation and technical documentation are complete. The slide deck, speaking allocation and rehearsal are intentionally left to the other team members.
+**Status:** Weka implementation, repeated evaluation, results aggregation, exploratory correlation analysis and technical report are documented. A training-size learning-curve experiment and model-specific feature-importance study have not been run. The slide deck, speaking allocation and rehearsal are intentionally left to the other team members.
