@@ -1,5 +1,7 @@
 # EduTrace — Student Academic Performance Prediction and Analysis
 
+> Documentation entry point: [`docs/README.md`](../docs/README.md). This report is the consolidated research narrative; the dataset card, model cards, experiment registry, reproducibility guide and responsible-use statement provide the audit details.
+
 **Course:** Introduction to Artificial Intelligence  
 **Assigned topic:** Project 4 — Prediction of academic success/failure  
 **Dataset:** UCI Student Performance, Mathematics subset  
@@ -178,7 +180,16 @@ Key artifacts:
 - `reports/tables/` — audit, descriptive statistics, correlation matrices and result tables.
 - `docs/` — dataset dictionary, decisions, protocol and presentation handoff.
 
-## 10. References
+## 10. Documentation and evidence inventory
+
+- [Dataset card](../docs/dataset_card.md) and [attribute dictionary](../docs/dataset.md).
+- [Experimental protocol](../docs/experimental_protocol.md) and [experiment registry](../docs/experiments/README.md).
+- [Evaluation report](../docs/evaluation.md) and [model cards](../docs/model_cards/README.md).
+- [Reproducibility guide](../docs/reproducibility.md).
+- [Responsible-use statement](../docs/responsible_use.md).
+- [Architecture and data flow](../docs/architecture.md).
+
+## 11. References
 
 Cortez, P. & Silva, A. (2008). *Using data mining to predict secondary school student performance.* UCI Machine Learning Repository, Student Performance dataset. https://archive.ics.uci.edu/dataset/320/student+performance
 

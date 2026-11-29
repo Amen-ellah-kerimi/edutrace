@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this project, cite the dataset and the project repository as appropriate."
+title: "EduTrace: Student Academic Performance Prediction and Analysis"
+type: software
+version: 0.1.0
+date-released: 2026-11-29
+keywords:
+  - educational data mining
+  - student performance
+  - regression
+  - Weka
+  - machine learning
+references:
+  - type: dataset
+    authors:
+      - family-names: Cortez
+        given-names: Paulo
+    title: "Student Performance"
+    year: 2008
+    publisher: "UCI Machine Learning Repository"
+    doi: "10.24432/C5TG7T"
+  - type: conference-paper
+    authors:
+      - family-names: Cortez
+        given-names: Paulo
+      - family-names: Silva
+        given-names: Alice Maria Gonçalves
+    title: "Using data mining to predict secondary school student performance"
+    year: 2008

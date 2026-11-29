@@ -1,5 +1,7 @@
 # Dataset and target definition
 
+For provenance, intended use, license, checksum and limitations, see the [dataset card](dataset_card.md).
+
 ## Source
 UCI Student Performance dataset (Cortez & Silva, 2008):
 https://archive.ics.uci.edu/dataset/320/student+performance

@@ -15,3 +15,6 @@
 
 | D-011 | Repeat 10-fold cross-validation with seeds 1, 7 and 42 and report mean ± sample standard deviation | Reduce dependence on one fold partition and provide a more stable baseline comparison | Accepted |
 | D-012 | Treat the presentation handoff as the canonical source for slide preparation | Give teammates a complete explanation of implemented work without creating the slide deck on their behalf | Accepted |
+
+| D-013 | Establish a documentation index, dataset card, model cards, experiment registry, reproducibility guide and responsible-use statement | Make the study auditable and distinguish completed evidence from planned work | Accepted |
+| D-014 | Keep learning curves, feature importance, ablation, tuning and K-Means marked as not run until evidence exists | Prevent documentation and presentation from overstating the completed work | Accepted |

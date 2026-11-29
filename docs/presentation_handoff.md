@@ -230,3 +230,10 @@ At the last check, the working tree was clean. No Git remote is configured, so t
 
 ---
 **Status:** Weka implementation, repeated evaluation, results aggregation, exploratory correlation analysis and technical report are documented. A training-size learning-curve experiment and model-specific feature-importance study have not been run. The slide deck, speaking allocation and rehearsal are intentionally left to the other team members.
+
+
+## Documentation references
+
+The repository now has a structured ML documentation set. Start with [`docs/README.md`](README.md), then consult the [dataset card](dataset_card.md), [experiment registry](experiments/README.md), [evaluation report](evaluation.md), [model cards](model_cards/README.md), [reproducibility guide](reproducibility.md), and [responsible-use statement](responsible_use.md). The consolidated narrative remains [`reports/project_report.md`](../reports/project_report.md).
+
+Do not describe learning curves, feature importance, feature-group ablation, hyperparameter optimization, K-Means or external validation as completed. They are explicitly registered as future experiments.

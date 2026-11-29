@@ -1,53 +1,75 @@
 # Experimental protocol
 
-## Primary task
+## 1. Objective
 
-Regression of Mathematics final grade `G3` (0–20), using the UCI Student Performance dataset.
+Compare three Weka regression algorithms for predicting the final Mathematics grade `G3` (0–20), while explicitly separating three prediction times according to availability of `G1` and `G2`.
 
-## Prediction stages
+## 2. Dataset
 
-- **Early:** all non-grade predictors, excluding G1 and G2 (30 predictors).
-- **Intermediate:** early predictors plus G1 (31 predictors).
-- **Late:** early predictors plus G1 and G2 (32 predictors).
+- UCI Student Performance Mathematics subset: `data/raw/student-mat.csv`.
+- 395 observations, 33 columns: 32 candidate predictors and numeric target G3.
+- No missing cells or exact duplicate rows in the audited file.
+- All 38 G3=0 observations retained.
+- Source population and limitations: [dataset card](dataset_card.md).
 
-These stages represent different points in the school year. Late-stage performance must not be presented as early-warning performance.
+## 3. Feature availability
 
-## Required Weka models
+| Stage | Included predictors | Excluded grade columns | Count |
+|---|---|---|---:|
+| Early | All predictors other than G1/G2 | G1, G2 | 30 |
+| Intermediate | Early predictors plus G1 | G2 | 31 |
+| Late | Early predictors plus G1 and G2 | None | 32 |
 
-1. **LinearRegression:** interpretable linear baseline.
-2. **REPTree:** pruned regression tree.
-3. **RandomForest:** ensemble of randomized trees.
+The class attribute G3 is never included among predictors. Stage datasets are derived from the same ARFF input by Weka's unsupervised `Remove` filter, using source positions G1=31, G2=32, G3=33 (1-based Weka attribute indexing).
 
-Weka is the required implementation environment for the three core models. Python is used for preparation, result aggregation, plots and automated checks; all reported core model metrics are from Weka.
+## 4. Algorithms and options
 
-## Evaluation design
+1. `weka.classifiers.functions.LinearRegression`: Weka defaults.
+2. `weka.classifiers.trees.REPTree`: Weka defaults, seed supplied with `-S`.
+3. `weka.classifiers.trees.RandomForest`: 100 trees (`-I 100`), automatic feature count (`-K 0`), seed supplied with `-S`.
 
-- 10-fold cross-validation repeated with random seeds 1, 7 and 42.
-- Within each stage and seed, all three models use the same fold configuration.
-- Report aggregate MAE, RMSE and correlation as mean ± sample standard deviation across the three runs.
-- Record Weka version, Java version, random seed, class attribute and classifier options.
-- No hyperparameter tuning is included in this baseline comparison.
-- Do not compare these Weka cross-validation results directly with the separate Python 80/20 holdout results.
+No hyperparameter tuning is performed. These are baseline configurations, not optimized models. Exact invocation is implemented in `scripts/run_weka_experiments.sh`.
 
-## Metrics
+## 5. Validation
 
-- **MAE:** average absolute prediction error in grade points; primary metric.
-- **RMSE:** penalizes larger errors more strongly.
-- **Correlation coefficient:** supplementary measure of association between predicted and actual grades; not an error metric.
+- Weka CLI `-x 10` 10-fold cross-validation.
+- Weka evaluation seed `-s` values: 1, 7 and 42.
+- The same fold seed is applied across the three classifiers within a stage.
+- The REPTree and RandomForest internal seeds are set to the corresponding run seed.
+- 3 stages × 3 classifiers × 3 seeds = 27 evaluations.
+- Report mean and sample standard deviation across the three run-level metric values.
 
-## Leakage and preprocessing controls
+The three repeats are sensitivity checks over random seeds on the same 395 records. They are not independent external replications, confidence intervals, or evidence of population-wide generalization.
 
-- Never include G3 as a predictor.
-- Exclude G1 and G2 from early prediction.
-- Include G1 only in intermediate prediction.
-- Include G1 and G2 only in late prediction.
-- Any learned preprocessing, feature selection, scaling, PCA or clustering must be fitted on training data only within each validation fold.
-- Do not repeatedly inspect evaluation results to choose features or parameters.
+## 6. Preprocessing
 
-## Supporting analysis
+- The source CSV is converted to ARFF with nominal columns explicitly declared as nominal and numeric/ordinal-coded columns as numeric.
+- No missing-value imputation is performed because none was detected in the source file.
+- No scaling, normalization, learned feature selection or dimensionality reduction is applied in the core Weka workflow.
+- No records are removed based on G3 value.
+- Any future learned preprocessing must be fitted inside each training fold to avoid leakage.
 
-K-Means is optional supporting work, not a replacement for the required supervised models. It is not part of the completed core results and should not be presented as completed work.
+## 7. Metrics
 
-## Experiment record
+- MAE: primary metric, average absolute error in grade points.
+- RMSE: secondary metric, more sensitive to large residuals.
+- Correlation coefficient: supplementary association between predictions and observed grades; not an error metric.
 
-For every run, record: dataset, prediction stage, feature set, model, parameters, random seed, validation design, MAE, RMSE, correlation coefficient, runtime, and observations/decision. See `experiments/weka/run_metadata.txt`, per-seed raw logs and the aggregated CSV for the completed runs.
+## 8. Outputs and provenance
+
+- Raw logs: `experiments/weka/` and `experiments/weka/repeated/`.
+- Per-seed result tables: `results.csv` in each seed output directory.
+- All 27 rows: `experiments/weka/results_all_seeds.csv`.
+- Aggregated values: `experiments/weka/results_aggregated.csv`.
+- Metadata: `run_metadata.txt` in each run directory.
+- Plot generation: `scripts/plot_weka_results.py`.
+
+## 9. Deviations and exclusions
+
+- The earlier Python 80/20 holdout baselines are exploratory and separate; they are not pooled or directly ranked against Weka CV results.
+- K-Means, feature-group ablation, learning curves, hyperparameter search, model-specific feature importance and external validation are not part of the completed protocol.
+- No pass/fail threshold is imposed; the primary task is numeric regression.
+
+## 10. Reproduction
+
+See [reproducibility.md](reproducibility.md) and [the experiment registry](experiments/README.md).

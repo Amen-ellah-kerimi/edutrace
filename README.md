@@ -1,65 +1,152 @@
 # EduTrace
+
 **Student Academic Performance Prediction and Analysis**
+*A reproducible Weka regression study using the UCI Student Performance Mathematics dataset.*
 
-EduTrace is a reproducible machine-learning study of student academic performance using the UCI Student Performance dataset. The primary task is regression: predict the final Mathematics grade (G3, on a 0–20 scale).
+EduTrace studies how well a student's final Mathematics grade (`G3`, 0–20) can be estimated from school, demographic, family, study, lifestyle and academic-history attributes. The central experiment compares three Weka regression algorithms at three points in the school year, according to whether intermediate grades `G1` and `G2` are available.
 
-## Research questions
-1. How does prediction timing (before intermediate grades, after G1, or after G2) affect predictive accuracy?
-2. How do feature groups contribute to prediction, and do their contributions differ by model?
-3. Do model choice and hyperparameter configuration materially change performance?
-4. Does unsupervised student profiling add predictive value when used as supporting information?
+> **Research prototype only.** This is an academic experiment, not a deployed student assessment system. Do not use its predictions to rank, label, grade, admit, discipline or allocate resources to individual students.
 
-## Current scope
-- Primary dataset: Mathematics (student-mat.csv, 395 observations).
-- Target: G3 regression.
-- Required Weka models: LinearRegression, REPTree, RandomForest.
+## Results at a glance
+
+- Dataset: 395 Mathematics records, 33 columns (32 candidate predictors + G3).
+- Models: Weka LinearRegression, REPTree and RandomForest.
 - Prediction stages: early (no G1/G2), intermediate (+G1), late (+G1/G2).
-- Evaluation baseline: 10-fold cross-validation in Weka.
-- Supporting analysis: descriptive statistics, feature-group ablation, and a carefully validated K-Means experiment (optional).
-- Portuguese dataset and additional algorithms are optional extensions.
+- Evaluation: 10-fold cross-validation, repeated with seeds 1, 7 and 42.
+- Experiment count: 3 stages × 3 models × 3 seeds = 27 evaluations.
+- Main finding: REPTree has the lowest mean MAE in all three stages; the best RMSE model varies by stage.
+- Prediction errors decrease when G1 and G2 become available. Late-stage results are not early-warning performance.
 
-## Repository layout
-- data/raw/: extracted source data; never edit these files.
-- data/processed/: generated, reproducible derivatives.
-- docs/: dataset dictionary, methodology and decisions.
-- src/edutrace/: reusable analysis and ML code.
-- scripts/: command-line entry points, Weka setup and experiment runners.
-- notebooks/: exploratory work only; final results should be reproducible from scripts.
-- experiments/weka/: Weka stage datasets, raw outputs, metadata and summary CSV.
-- reports/: generated tables, figures and final report material.
+| Stage | Model with lowest mean MAE | MAE | Model with lowest mean RMSE | RMSE |
+|---|---|---:|---|---:|
+| Early | REPTree | 3.1153 | RandomForest | 4.1208 |
+| Intermediate | REPTree | 1.9707 | REPTree | 2.7752 |
+| Late | REPTree | 1.1647 | LinearRegression | 2.0015 |
 
-## Quick start — Python preparation
-    python3 -m venv .venv
-    source .venv/bin/activate
-    python -m pip install --upgrade pip
-    pip install -r requirements.txt
-    python scripts/audit_dataset.py
-    python scripts/visualize_dataset.py
-    python scripts/analyze_dataset.py
-    python scripts/run_baselines.py
-    python scripts/summarize_baselines.py
+These are averages across three CV seeds, not external-test results. Full mean ± sample standard deviation values are in [evaluation.md](docs/evaluation.md).
 
-## Required Weka workflow (Ubuntu/WSL)
-    bash scripts/bootstrap_weka_ubuntu.sh
-    bash scripts/run_weka_repeated_cv.sh
+## Project status
 
-This runs three 10-fold cross-validation repetitions (seeds 1, 7, 42), aggregates mean ± standard deviation, and regenerates the comparison charts.
+| Component | Status |
+|---|---|
+| Dataset acquisition, audit and ARFF preparation | Completed |
+| Exploratory statistics and association analysis | Completed (descriptive only) |
+| Three Weka regression models × three prediction stages | Completed |
+| Repeated 10-fold CV across three seeds | Completed |
+| Results aggregation, tables and comparison plots | Completed |
+| Full technical report, dataset card, model cards and reproducibility docs | Completed |
+| Training-size learning curves | Not run |
+| Feature-group ablation / validated feature importance | Not run |
+| Hyperparameter optimization | Not run |
+| K-Means student profiling | Not run |
+| Independent external validation | Not available |
+| Production inference service / deployment | Not in scope |
 
-See [Weka experiment instructions](experiments/weka/README.md), [Weka result interpretation](reports/tables/weka_results_summary.md), [exploratory analysis](reports/tables/exploratory_analysis.md), and the [full technical report](reports/project_report.md).
+## Quick start
 
-## Methodological safeguards
-- G1 and G2 are not automatically considered leakage. They are unavailable for early prediction, but legitimate predictors for later prediction.
-- Any learned preprocessing, feature selection, clustering or dimensionality reduction must be fitted on training data only within each validation fold.
-- The held-out test set must not influence feature selection or hyperparameter tuning.
-- Associations and feature importance are predictive evidence, not causal explanations.
-- Raw source files are immutable; generated outputs belong in data/processed/ or reports/.
+### 1. Python environment
 
-## Data source
-Cortez and Silva, Using data mining to predict secondary school student performance, 2008. UCI Machine Learning Repository, Student Performance dataset:
-https://archive.ics.uci.edu/dataset/320/student+performance
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
 
-## Presentation handoff
+### 2. Audit and exploratory analysis
 
-The presentation team should start with [docs/presentation_handoff.md](docs/presentation_handoff.md). It contains the problem formulation, dataset explanation, prediction stages, model descriptions, evaluation method, full results, interpretation, limitations, reproducibility commands and likely Q&A. The slide deck itself is intentionally not part of this repository yet; it is delegated to the other team members.
+The raw Mathematics CSV is included at `data/raw/student-mat.csv`. If it is absent, download the official UCI archive:
 
-The completed core study is the three-model Weka regression comparison across three prediction stages, evaluated with repeated 10-fold cross-validation (seeds 1, 7 and 42). Optional K-Means and other exploratory research questions listed above are not completed deliverables and must not be described as completed experiments.
+```bash
+python scripts/download_data.py
+```
+
+Generate the audit, descriptive plots, and correlation/association analysis:
+
+```bash
+.venv/bin/python scripts/audit_dataset.py
+.venv/bin/python scripts/visualize_dataset.py
+.venv/bin/python scripts/analyze_dataset.py
+```
+
+### 3. Required Weka experiment (Ubuntu / WSL)
+
+Install the portable Weka 3.8.7 distribution and its numerical dependencies:
+
+```bash
+bash scripts/bootstrap_weka_ubuntu.sh
+```
+
+Run all three seeds and regenerate the aggregate tables and figures:
+
+```bash
+bash scripts/run_weka_repeated_cv.sh
+```
+
+### 4. Validate the repository
+
+```bash
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python -m compileall -q scripts
+bash -n scripts/*.sh
+git diff --check
+```
+
+See [Reproducibility](docs/reproducibility.md) for tested versions, environment variables, outputs and caveats.
+
+## Documentation map
+
+Start with **[the documentation index](docs/README.md)**.
+
+- [Architecture and data flow](docs/architecture.md)
+- [Dataset card](docs/dataset_card.md) and [full data dictionary](docs/dataset.md)
+- [Experimental protocol](docs/experimental_protocol.md)
+- [Experiment registry](docs/experiments/README.md)
+- [Evaluation and complete results](docs/evaluation.md)
+- [Model cards](docs/model_cards/README.md) and [root model card](MODEL_CARD.md)
+- [Responsible use and limitations](docs/responsible_use.md)
+- [Reproducibility](docs/reproducibility.md)
+- [Full technical report](reports/project_report.md)
+- [Presentation handoff](docs/presentation_handoff.md)
+
+## Repository structure
+
+```text
+.
+├── data/
+│   ├── raw/                 # UCI source CSVs and attribute description
+│   └── processed/           # Weka ARFF derivative
+├── docs/                    # Methodology, data/model cards, governance, reproducibility
+│   ├── experiments/         # Experiment registry
+│   └── model_cards/         # Model-family documentation
+├── experiments/weka/        # Weka logs, per-seed outputs, metadata and result CSVs
+├── reports/
+│   ├── figures/              # Dataset exploration and model comparison plots
+│   ├── tables/               # Audit, statistics, associations and result tables
+│   └── project_report.md     # Consolidated technical report
+├── scripts/                  # Data, analysis, Weka orchestration and reporting scripts
+├── src/edutrace/             # Package namespace placeholder (not pipeline entry point)
+└── tests/                    # Structural and result-integrity checks
+```
+
+## Scope and methodological safeguards
+
+- `G3` is the numeric regression target; it is never a predictor.
+- `G1` and `G2` are included only when available at the declared prediction stage.
+- Raw data is not edited; transformations are reproducible derivatives.
+- Descriptive correlations are not causal effects or model feature importance.
+- Any future learned preprocessing, feature selection, clustering or dimensionality reduction must be fitted only on training data within each validation fold.
+- The three-seed standard deviation is not a confidence interval or external-generalization estimate.
+- Python reference baselines use a different split and a different tree implementation; they are kept separate from the Weka results.
+
+## Data source and citation
+
+Cortez, P. (2008). *Student Performance* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5TG7T.
+
+Cortez, P., & Silva, A. M. G. (2008). *Using data mining to predict secondary school student performance.* Proceedings of the 5th Annual Future Business Technology Conference.
+
+The UCI record lists the dataset under CC BY 4.0. See [Dataset card](docs/dataset_card.md) for attribution and limitations.
+
+## Team presentation
+
+The presentation slide deck is intentionally delegated to the other two team members. Use [the presentation handoff](docs/presentation_handoff.md) as the source of truth; no slides are generated by this repository.
