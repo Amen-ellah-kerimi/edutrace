@@ -12,3 +12,6 @@
 | D-008 | Preserve all 38 observations with G3 = 0 | They are valid source records and require investigation, not automatic deletion | Accepted |
 | D-009 | Use Weka 3.8.7 for the regression experiments | Weka 3.6.14 RandomForest cannot handle a numeric class; 3.8.7 passed a numeric-target regression smoke test | Accepted |
 | D-010 | Use 10-fold cross-validation with seed 1 for the baseline | Same fold configuration for the three models; reproducible initial comparison | Accepted |
+
+| D-011 | Repeat 10-fold cross-validation with seeds 1, 7 and 42 and report mean ± sample standard deviation | Reduce dependence on one fold partition and provide a more stable baseline comparison | Accepted |
+| D-012 | Treat the presentation handoff as the canonical source for slide preparation | Give teammates a complete explanation of implemented work without creating the slide deck on their behalf | Accepted |

@@ -56,3 +56,9 @@ See [Weka experiment instructions](experiments/weka/README.md) and [Weka result 
 ## Data source
 Cortez and Silva, Using data mining to predict secondary school student performance, 2008. UCI Machine Learning Repository, Student Performance dataset:
 https://archive.ics.uci.edu/dataset/320/student+performance
+
+## Presentation handoff
+
+The presentation team should start with [docs/presentation_handoff.md](docs/presentation_handoff.md). It contains the problem formulation, dataset explanation, prediction stages, model descriptions, evaluation method, full results, interpretation, limitations, reproducibility commands and likely Q&A. The slide deck itself is intentionally not part of this repository yet; it is delegated to the other team members.
+
+The completed core study is the three-model Weka regression comparison across three prediction stages, evaluated with repeated 10-fold cross-validation (seeds 1, 7 and 42). Optional K-Means and other exploratory research questions listed above are not completed deliverables and must not be described as completed experiments.
