@@ -1,0 +1,263 @@
+{
+  "source_file": "data/raw/student-mat.csv",
+  "shape": {
+    "rows": 395,
+    "columns": 33
+  },
+  "duplicate_rows": 0,
+  "missing_cells": 0,
+  "missing_by_column": {},
+  "dtypes": {
+    "school": "str",
+    "sex": "str",
+    "age": "int64",
+    "address": "str",
+    "famsize": "str",
+    "Pstatus": "str",
+    "Medu": "int64",
+    "Fedu": "int64",
+    "Mjob": "str",
+    "Fjob": "str",
+    "reason": "str",
+    "guardian": "str",
+    "traveltime": "int64",
+    "studytime": "int64",
+    "failures": "int64",
+    "schoolsup": "str",
+    "famsup": "str",
+    "paid": "str",
+    "activities": "str",
+    "nursery": "str",
+    "higher": "str",
+    "internet": "str",
+    "romantic": "str",
+    "famrel": "int64",
+    "freetime": "int64",
+    "goout": "int64",
+    "Dalc": "int64",
+    "Walc": "int64",
+    "health": "int64",
+    "absences": "int64",
+    "G1": "int64",
+    "G2": "int64",
+    "G3": "int64"
+  },
+  "categorical_cardinality": {
+    "school": 2,
+    "sex": 2,
+    "address": 2,
+    "famsize": 2,
+    "Pstatus": 2,
+    "Mjob": 5,
+    "Fjob": 5,
+    "reason": 4,
+    "guardian": 3,
+    "schoolsup": 2,
+    "famsup": 2,
+    "paid": 2,
+    "activities": 2,
+    "nursery": 2,
+    "higher": 2,
+    "internet": 2,
+    "romantic": 2
+  },
+  "numeric_describe": {
+    "age": {
+      "count": 395.0,
+      "mean": 16.696,
+      "std": 1.276,
+      "min": 15.0,
+      "25%": 16.0,
+      "50%": 17.0,
+      "75%": 18.0,
+      "max": 22.0
+    },
+    "Medu": {
+      "count": 395.0,
+      "mean": 2.749,
+      "std": 1.095,
+      "min": 0.0,
+      "25%": 2.0,
+      "50%": 3.0,
+      "75%": 4.0,
+      "max": 4.0
+    },
+    "Fedu": {
+      "count": 395.0,
+      "mean": 2.522,
+      "std": 1.088,
+      "min": 0.0,
+      "25%": 2.0,
+      "50%": 2.0,
+      "75%": 3.0,
+      "max": 4.0
+    },
+    "traveltime": {
+      "count": 395.0,
+      "mean": 1.448,
+      "std": 0.698,
+      "min": 1.0,
+      "25%": 1.0,
+      "50%": 1.0,
+      "75%": 2.0,
+      "max": 4.0
+    },
+    "studytime": {
+      "count": 395.0,
+      "mean": 2.035,
+      "std": 0.839,
+      "min": 1.0,
+      "25%": 1.0,
+      "50%": 2.0,
+      "75%": 2.0,
+      "max": 4.0
+    },
+    "failures": {
+      "count": 395.0,
+      "mean": 0.334,
+      "std": 0.744,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 3.0
+    },
+    "famrel": {
+      "count": 395.0,
+      "mean": 3.944,
+      "std": 0.897,
+      "min": 1.0,
+      "25%": 4.0,
+      "50%": 4.0,
+      "75%": 5.0,
+      "max": 5.0
+    },
+    "freetime": {
+      "count": 395.0,
+      "mean": 3.235,
+      "std": 0.999,
+      "min": 1.0,
+      "25%": 3.0,
+      "50%": 3.0,
+      "75%": 4.0,
+      "max": 5.0
+    },
+    "goout": {
+      "count": 395.0,
+      "mean": 3.109,
+      "std": 1.113,
+      "min": 1.0,
+      "25%": 2.0,
+      "50%": 3.0,
+      "75%": 4.0,
+      "max": 5.0
+    },
+    "Dalc": {
+      "count": 395.0,
+      "mean": 1.481,
+      "std": 0.891,
+      "min": 1.0,
+      "25%": 1.0,
+      "50%": 1.0,
+      "75%": 2.0,
+      "max": 5.0
+    },
+    "Walc": {
+      "count": 395.0,
+      "mean": 2.291,
+      "std": 1.288,
+      "min": 1.0,
+      "25%": 1.0,
+      "50%": 2.0,
+      "75%": 3.0,
+      "max": 5.0
+    },
+    "health": {
+      "count": 395.0,
+      "mean": 3.554,
+      "std": 1.39,
+      "min": 1.0,
+      "25%": 3.0,
+      "50%": 4.0,
+      "75%": 5.0,
+      "max": 5.0
+    },
+    "absences": {
+      "count": 395.0,
+      "mean": 5.709,
+      "std": 8.003,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 4.0,
+      "75%": 8.0,
+      "max": 75.0
+    },
+    "G1": {
+      "count": 395.0,
+      "mean": 10.909,
+      "std": 3.319,
+      "min": 3.0,
+      "25%": 8.0,
+      "50%": 11.0,
+      "75%": 13.0,
+      "max": 19.0
+    },
+    "G2": {
+      "count": 395.0,
+      "mean": 10.714,
+      "std": 3.762,
+      "min": 0.0,
+      "25%": 9.0,
+      "50%": 11.0,
+      "75%": 13.0,
+      "max": 19.0
+    },
+    "G3": {
+      "count": 395.0,
+      "mean": 10.415,
+      "std": 4.581,
+      "min": 0.0,
+      "25%": 8.0,
+      "50%": 11.0,
+      "75%": 14.0,
+      "max": 20.0
+    }
+  },
+  "target_G3_counts": {
+    "0": 38,
+    "4": 1,
+    "5": 7,
+    "6": 15,
+    "7": 9,
+    "8": 32,
+    "9": 28,
+    "10": 56,
+    "11": 47,
+    "12": 31,
+    "13": 31,
+    "14": 27,
+    "15": 33,
+    "16": 16,
+    "17": 6,
+    "18": 12,
+    "19": 5,
+    "20": 1
+  },
+  "grade_correlations": {
+    "G1": {
+      "G1": 1.0,
+      "G2": 0.8521,
+      "G3": 0.8015
+    },
+    "G2": {
+      "G1": 0.8521,
+      "G2": 1.0,
+      "G3": 0.9049
+    },
+    "G3": {
+      "G1": 0.8015,
+      "G2": 0.9049,
+      "G3": 1.0
+    }
+  }
+}
