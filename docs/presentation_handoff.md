@@ -1,6 +1,6 @@
 # EduTrace — presentation and team handoff
 
-> Purpose: this document is the presentation team's technical source of truth. It explains what was implemented, how to reproduce it, what the results mean, and what must not be claimed. It is documentation, not a slide deck. For a ready-to-build slide sequence and speaker timing, start with the [presentation brief](PRESENTATION_BRIEF.md).
+> Purpose: this document is the presentation team's technical source of truth. It explains what was implemented, how to reproduce it, what the results mean, and what must not be claimed. The editable eight-slide PowerPoint is at [presentation/EduTrace_8_Slide_Presentation.pptx](../presentation/EduTrace_8_Slide_Presentation.pptx); use the [presentation brief](PRESENTATION_BRIEF.md) and [presenter notes](PRESENTER_NOTES.md) to prepare and rehearse.
 
 ## 1. Project at a glance
 
@@ -227,7 +227,7 @@ The implementation, 27 Weka evaluations, aggregated results, figures and technic
 - Project overview: [README](../README.md)
 
 ---
-**Status:** Weka implementation, repeated evaluation, results aggregation, exploratory correlation analysis and technical report are documented. A training-size learning-curve experiment and model-specific feature-importance study have not been run. The slide deck, speaking allocation and rehearsal are intentionally left to the other team members.
+**Status:** Weka implementation, repeated evaluation, prediction-level error diagnostics, results aggregation, exploratory correlation analysis, detailed methodology, eight-slide PowerPoint and presenter notes are present. A training-size learning-curve experiment and model-specific feature-importance study have not been run. Team speaking allocation and rehearsal remain to be completed.
 
 
 ## Documentation references

@@ -51,6 +51,18 @@ Mean ± sample SD across three seeds:
 5. The late stage is a later-in-year prediction scenario, not early warning.
 6. The three-seed variation is generally modest, with late REPTree RMSE showing the largest reported standard deviation (0.1170).
 
+## Prediction-level error diagnostics
+
+To analyse individual prediction errors, Weka out-of-fold predictions were exported for all 27 model-stage-seed runs. The diagnostic includes observed-vs-predicted plots, residual distributions and MAE by observed-grade band.
+
+- 10,665 prediction rows were parsed.
+- 54 REPTree rows were printed with missing predictions (0.506% overall).
+- Missing REPTree rows: early 1/1,185; intermediate 8/1,185; late 45/1,185.
+- LinearRegression and RandomForest had no missing prediction rows.
+- The raw missing flag is preserved. For the numerical cross-check, those predictions were scored as 0.0; the recomputed MAE/RMSE matched the canonical Weka logs across all 27 runs with maximum absolute difference 0.000072.
+
+This zero-scoring behavior is an empirical reconstruction from the exported Weka outputs and canonical metrics, not a general claim about every Weka version. The missing cases are marked in the prediction plots. See [prediction diagnostic method](WEKA_PREDICTION_DIAGNOSTICS.md) and [generated diagnostic tables](../reports/tables/weka_prediction_diagnostics.md).
+
 ## What these results do not establish
 
 - They do not prove one model is universally best.

@@ -5,3 +5,4 @@ matplotlib>=3.8
 seaborn>=0.13
 scipy>=1.13
 jupyter>=1.0
+python-pptx>=1.0

@@ -135,6 +135,22 @@ Correlation rises as G1 and G2 become available. It is a supplementary metric: f
 4. RandomForest's added complexity does not guarantee superior performance on this small dataset.
 5. The largest reported standard deviation is late REPTree RMSE (0.1170), so that estimate varies more across the three seeds than the other aggregate values.
 
+### 6.4 Prediction-level error diagnostics
+
+To support the assignment's request to analyse errors, Weka's out-of-fold predictions were exported for all 27 model-stage-seed runs. This produced 10,665 prediction rows. The diagnostic plots show observed versus predicted grades, residual distributions and MAE by observed-grade band.
+
+A notable implementation detail was found: Weka printed 54 REPTree prediction rows as missing (question mark), equal to 0.506% of all exported predictions. The counts were 1/1,185 early, 8/1,185 intermediate and 45/1,185 late. LinearRegression and RandomForest had no missing prediction rows in these exports. The diagnostic preserves the missing flag and marks these cases in the figures.
+
+For the metric cross-check, the missing prediction entries were assigned a scored value of 0.0. This empirical reconstruction reproduces the canonical Weka MAE/RMSE values across all 27 runs with a maximum absolute difference of 0.000072. The behavior and caveat are documented in [Weka prediction diagnostics](../docs/WEKA_PREDICTION_DIAGNOSTICS.md). It should be rechecked if the Weka version changes.
+
+![Late-stage observed versus predicted grades](figures/weka_predictions_late.png)
+
+![Late-stage residual distributions](figures/weka_residuals_late.png)
+
+![MAE by observed grade band](figures/weka_mae_by_grade_band.png)
+
+Residuals are scored prediction minus observed G3. Positive values indicate over-prediction; negative values indicate under-prediction. Grade-band comparisons are descriptive and can be unstable for small groups. Weka instance order is not a student identifier.
+
 ## 7. Learning curves and what has not been measured
 
 The current core protocol measures cross-validation performance on the full 395-row dataset. It does **not** include a controlled training-size learning-curve experiment. A learning curve would repeatedly train the same model on increasing fractions of a training pool and evaluate it on an untouched, fixed validation set. It can reveal whether more training data is likely to help and whether a model appears to be underfitting or overfitting.

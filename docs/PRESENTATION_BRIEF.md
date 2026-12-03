@@ -1,90 +1,82 @@
-# EduTrace — presentation build brief
+# EduTrace — eight-slide presentation package
 
-> For the slide team. Use this as the slide-production checklist; use [the technical handoff](presentation_handoff.md) for the detailed explanations and [the full report](../reports/project_report.md) for supporting detail.
+The professor's page-20 brief requires eight presentation sections. This package maps them one-to-one to **eight slides**, with the detailed explanations kept in separate documents.
 
-## Presentation constraints
+## Files
 
-- **Target duration:** 10–12 minutes, followed by 5 minutes of questions.
-- **Audience:** Introduction to Artificial Intelligence course.
-- **Team:** Amen Ellah Kerimi, Med Amine Trabelsi, Jaouher Hajri.
-- **Required story:** problem → data → preparation → methods and parameters → evaluation → results → critical analysis → conclusion.
-- Aim for 9–10 slides. Prefer readable charts and short explanations over dense tables.
+- PowerPoint: presentation/EduTrace_8_Slide_Presentation.pptx
+- Build script: scripts/build_presentation.py
+- Detailed methodology: docs/STEP_BY_STEP_METHOD.md
+- Speaking notes and Q&A: docs/PRESENTER_NOTES.md
+- Technical handoff: docs/presentation_handoff.md
+- Full report: reports/project_report.md
 
-## Recommended 10-slide structure
+Rebuild the deck after changing figures or content:
 
-| Slide | Time | Required content | Suggested visual |
-|---|---:|---|---|
-| 1. Title and objective | 0:30 | EduTrace; course/topic; team; estimate final Mathematics grade G3 (0–20). | Clean title slide |
-| 2. Problem formulation | 0:55 | Supervised regression; why predict a numeric grade rather than impose a pass/fail threshold. | Input features → regression model → predicted G3 |
-| 3. Dataset and preparation | 1:10 | UCI Student Performance Mathematics subset; 395 rows, 33 columns; 0 missing cells; 0 duplicate rows; retain 38 G3=0 records; nominal/numeric ARFF representation. | `g3_distribution.png` plus compact dataset facts |
-| 4. Three prediction moments | 1:10 | Early: no G1/G2 (30 predictors); intermediate: G1 only (31); late: G1+G2 (32). Explain why grade availability changes the prediction task. | Three-stage timeline |
-| 5. Models and configurations | 1:10 | Weka LinearRegression (defaults), REPTree (defaults), RandomForest (100 trees, K=0); no hyperparameter tuning. | Three concise model descriptions |
-| 6. Evaluation protocol | 1:15 | Weka 3.8.7; 10-fold CV; seeds 1, 7, 42; 3 stages × 3 models × 3 seeds = 27 runs. Define MAE, RMSE and correlation. | 10-fold diagram and metric definitions |
-| 7. Results — MAE | 1:20 | REPTree has the lowest mean MAE at all stages: 3.1153, 1.9707, 1.1647. Explain that lower is better and values are grade points. | `weka_mae.png` |
-| 8. Results — RMSE and correlation | 1:20 | RMSE winner: RandomForest early (4.1208), REPTree intermediate (2.7752), LinearRegression late (2.0015). RandomForest has highest correlation at each stage, but correlation is not an error metric. | `weka_rmse.png`; optionally `weka_correlation.png` |
-| 9. Critical analysis and limitations | 1:10 | Performance improves as G1/G2 become available; late stage is not early warning; 395 records from two Portuguese schools; observational data; no external validation; no tuning. | Short strengths/limitations split |
-| 10. Conclusion | 0:50 | REPTree is strongest by MAE in this experiment; metric rankings differ; prediction timing is crucial; future work requires local external validation. | Three takeaway statements |
+```bash
+.venv/bin/python scripts/build_presentation.py
+```
 
-**Total target: 10 minutes 50 seconds.** Leave a little flexibility for transitions and aim to finish within 10–12 minutes.
+## Eight slides — exact mapping to the professor's required sequence
 
-## Suggested speaking split
+| Slide | Required section | What it covers | Main visual/evidence |
+|---:|---|---|---|
+| 1 | Problématique et objectif | Research question; numeric G3 regression; why regression rather than pass/fail | G3 target card and prediction framing |
+| 2 | Données | UCI source; 395 instances; 33 attributes; target distribution; missing/duplicate audit; retained G3=0 records | G3 distribution |
+| 3 | Préparation des données | CSV audit; ARFF conversion; nominal/numeric types; no unjustified imputation/scaling; three feature-availability stages | Pipeline and feature-count table; G1/G2 association chart |
+| 4 | Choix des méthodes | LinearRegression, REPTree, RandomForest; rationale and exact baseline configurations | Three model cards |
+| 5 | Protocole expérimental | Weka 3.8.7; 10-fold CV; seeds 1/7/42; 27 evaluations; fair comparison; MAE/RMSE/correlation | 10-fold diagram and evaluation summary |
+| 6 | Résultats et comparaison | Mean ± sample SD; MAE and RMSE winners; metric-dependent rankings | Weka MAE and RMSE charts; regression does not use a confusion matrix, so use error metrics and prediction plots |
+| 7 | Analyse critique | Prediction/residual diagnostics; REPTree missing-output caveat; leakage, dataset scope, external validity and bias limitations | Late-stage observed-vs-predicted chart and limitations |
+| 8 | Conclusion et démonstration | Main findings; future validation; short reproducible Weka demo | Three takeaways and demo checklist |
 
-Use this as a starting point; adjust to the team's preferences.
+## Timing
 
-- **Speaker 1 — slides 1–3:** problem, objective, dataset and preparation.
-- **Speaker 2 — slides 4–6:** prediction stages, algorithms, validation and metrics.
-- **Speaker 3 — slides 7–10:** results, interpretation, limitations and conclusion.
+Target 10–12 minutes, followed by 5 minutes of questions. Suggested timing:
+1. 1:10
+2. 1:15
+3. 1:20
+4. 1:20
+5. 1:20
+6. 1:40
+7. 1:30
+8. 1:10
 
-All three members must be able to explain the entire project and answer questions beyond their assigned slides.
+Approximate total: 10 minutes 45 seconds. Each team member must speak and be able to answer questions about the entire project.
 
-## Figures to use
+## Speaker notes
 
-All figures are in `reports/figures/`:
+Use docs/PRESENTER_NOTES.md. It contains:
+- A short script for each slide.
+- What to emphasize and justify.
+- Transitions.
+- Twelve likely questions with defensible answers.
 
-- `g3_distribution.png` — target distribution.
-- `weka_mae.png` — primary model comparison.
-- `weka_rmse.png` — sensitivity to larger errors.
-- `weka_correlation.png` — supplementary prediction correlation.
-- `numeric_correlation_matrix.png` — optional exploratory context.
-- `g3_numeric_feature_associations.png` and `g3_categorical_associations.png` — optional, only if explained carefully as descriptive associations, not feature importance or causality.
+## Important factual guardrails
 
-For a 10–12 minute talk, prioritize the target distribution and the three Weka comparison charts. Avoid overcrowding slides with every exploratory plot.
-
-## Facts that must remain consistent
-
-- Target: numeric `G3`, range 0–20.
-- Dataset: Mathematics subset only, 395 observations, 33 columns.
-- Stage predictor counts: 30 / 31 / 32.
-- Models: LinearRegression, REPTree, RandomForest.
-- Repeated evaluation: 10-fold CV, seeds 1, 7, 42; 27 evaluations.
 - REPTree has the lowest mean MAE at all three stages.
-- RMSE winners vary by stage: RandomForest / REPTree / LinearRegression.
-- The late-stage model uses G1 and G2; it is **not** an early-warning model.
-- These results do not establish causation or generalization to Tunisian schools.
-- Do not call correlation an accuracy percentage.
-- Do not claim learning curves, feature importance, K-Means, hyperparameter optimization or external validation were completed.
+- RMSE winners vary by stage: RandomForest early, REPTree intermediate, LinearRegression late.
+- RandomForest has the highest mean correlation at each stage; correlation is not accuracy.
+- Late-stage prediction includes G1 and G2 and is not early warning.
+- The source contains 395 Mathematics records from two Portuguese schools; no Tunisian external validation exists.
+- No hyperparameter tuning, causal analysis, fairness audit or intervention study was completed.
+- Prediction-level diagnostics identified 54 missing REPTree outputs among 10,665 exported predictions. They are explicitly flagged in the generated plots/tables; the scoring treatment is documented in docs/WEKA_PREDICTION_DIAGNOSTICS.md.
 
-## Five-minute Q&A rehearsal
+## Visual assets
 
-Every member should practise answering:
+Core:
+- reports/figures/g3_distribution.png
+- reports/figures/g3_numeric_feature_associations.png
+- reports/figures/weka_mae.png
+- reports/figures/weka_rmse.png
 
-1. Why regression rather than classification?
-2. What do G1, G2 and G3 represent?
-3. Why are there three prediction stages?
-4. Why is including G1/G2 valid only when those grades are already available?
-5. What is the difference between LinearRegression, REPTree and RandomForest?
-6. What does 10-fold cross-validation do, and why repeat it with three seeds?
-7. What do MAE and RMSE measure? Why can their rankings differ?
-8. Which model wins at each stage, and under which metric?
-9. Why does performance improve in later stages?
-10. What prevents us from claiming the model will work in Tunisia?
+New prediction diagnostics:
+- reports/figures/weka_predictions_early.png
+- reports/figures/weka_predictions_intermediate.png
+- reports/figures/weka_predictions_late.png
+- reports/figures/weka_residuals_early.png
+- reports/figures/weka_residuals_intermediate.png
+- reports/figures/weka_residuals_late.png
+- reports/figures/weka_mae_by_grade_band.png
 
-## Source files
-
-- [Detailed presentation handoff](presentation_handoff.md)
-- [Full technical report](../reports/project_report.md)
-- [Evaluation table and interpretation](evaluation.md)
-- [Experimental protocol](experimental_protocol.md)
-- [Dataset card](dataset_card.md)
-- [Weka aggregate results CSV](../experiments/weka/results_aggregated.csv)
-- [All 27 run results CSV](../experiments/weka/results_all_seeds.csv)
+Do not overcrowd slides. Use the presenter notes and report for details rather than pasting paragraphs onto the slides.

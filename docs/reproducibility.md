@@ -11,6 +11,7 @@ The completed experiment was run on the project owner's Ubuntu 24.04 WSL environ
 | NumPy | 2.5.5 |
 | scikit-learn | 1.9.1 |
 | Matplotlib | 3.11.2 |
+| python-pptx | 1.0.2 (presentation build) |
 | Weka | 3.8.7 (portable distribution) |
 | Java | OpenJDK 21.0.13.1 |
 | Weka memory | `-Xmx1g` |
@@ -79,13 +80,31 @@ This invokes the single-seed runner for seeds 1, 7 and 42, then aggregates resul
 - Raw Weka `.txt` logs and stage ARFF files.
 - `reports/figures/weka_mae.png`, `weka_rmse.png`, `weka_correlation.png`.
 
-## 6. Run checks
+## 6. Generate prediction-level error diagnostics
+
+This optional extension exports Weka out-of-fold predictions for the same 27 model-stage-seed runs, then generates residual and grade-band analyses:
+
+```bash
+bash scripts/run_weka_prediction_diagnostics.sh
+```
+
+See [Weka prediction diagnostics](WEKA_PREDICTION_DIAGNOSTICS.md) for the missing-REPTree-output caveat and the metric cross-check.
+
+## 7. Build the eight-slide PowerPoint
+
+```bash
+.venv/bin/python scripts/build_presentation.py
+```
+
+The output is presentation/EduTrace_8_Slide_Presentation.pptx. The slide order follows the eight required sections on page 20 of the course brief. Speaker notes are maintained in PRESENTER_NOTES.md.
+
+## 8. Run checks
 
 ```bash
 .venv/bin/python -m unittest discover -s tests -v
 .venv/bin/python -m compileall -q scripts
 bash -n scripts/*.sh
- git diff --check
+git diff --check
 ```
 
 ## Reproducibility caveats

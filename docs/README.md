@@ -24,7 +24,10 @@ This directory is the canonical technical documentation for the project. Start h
 - [Reproducibility and environment](reproducibility.md)
 - [Responsible use, risks and limitations](responsible_use.md)
 - [Decision log](decision_log.md)
-- [Slide-building brief](PRESENTATION_BRIEF.md)
+- [Complete step-by-step methodology](STEP_BY_STEP_METHOD.md)
+- [Slide-building brief and eight-slide deck](PRESENTATION_BRIEF.md)
+- [Presenter notes and Q&A](PRESENTER_NOTES.md)
+- [Weka prediction diagnostics](WEKA_PREDICTION_DIAGNOSTICS.md)
 - [Presentation handoff](presentation_handoff.md)
 - [Full technical report](../reports/project_report.md)
 
