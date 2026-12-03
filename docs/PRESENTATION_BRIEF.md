@@ -44,6 +44,14 @@ Target 10–12 minutes, followed by 5 minutes of questions. Suggested timing:
 
 Approximate total: 10 minutes 45 seconds. Each team member must speak and be able to answer questions about the entire project.
 
+### Suggested speaker split
+
+- **Amen Ellah Kerimi:** slides 1–3 — problem, dataset and preparation.
+- **Med Amine Trabelsi:** slides 4–5 — models and experimental protocol.
+- **Jaouher Hajri:** slides 6–8 — results, critical analysis and conclusion/demo.
+
+This is a suggested split; the team can swap sections. Every member must still understand and rehearse all eight sections.
+
 ## Speaker notes
 
 Use docs/PRESENTER_NOTES.md. It contains:

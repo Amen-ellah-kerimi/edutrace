@@ -4,6 +4,8 @@
 **Suggested slide timing:** 1:10–1:20 per slide, with slides 6 and 7 allowed extra time.  
 **Team:** Amen Ellah Kerimi, Med Amine Trabelsi, Jaouher Hajri.
 
+**Suggested split:** Amen — slides 1–3; Med Amine — slides 4–5; Jaouher — slides 6–8. Adjust by agreement, but everyone should be ready for questions on all sections.
+
 This is a speaking guide, not text to paste wholesale onto slides. Keep slides concise and explain the reasoning verbally.
 
 ## Slide 1 — Problem and objective (about 1:10)
