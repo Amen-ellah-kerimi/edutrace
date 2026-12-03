@@ -31,3 +31,6 @@ Thumbs.db
 # Download archives are reproducible from the UCI source; keep extracted CSVs.
 data/raw/*.zip
 data/raw/.*.zip_old
+
+# Local analysis utilities are intentionally not part of the GitHub snapshot
+scripts/

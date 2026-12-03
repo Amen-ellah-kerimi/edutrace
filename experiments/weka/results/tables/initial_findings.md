@@ -30,8 +30,8 @@ These strong associations suggest that prior grades are highly informative for l
 4. G3 has a noticeable zero-grade group; evaluate errors by grade range as well as overall MAE/RMSE.
 
 ## Figures
-- reports/figures/g3_distribution.png
-- reports/figures/grade_correlations.png
-- reports/figures/g2_vs_g3.png
+- figures/g3_distribution.png
+- figures/grade_correlations.png
+- figures/g2_vs_g3.png
 
 These are descriptive analyses, not final model-performance results.

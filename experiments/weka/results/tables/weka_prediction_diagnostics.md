@@ -21,13 +21,13 @@ Grade-band comparisons are descriptive and can be unstable in bands with few obs
 
 ## Files
 
-- reports/tables/weka_oof_predictions.csv
-- reports/tables/weka_prediction_diagnostic_metrics.csv
-- reports/tables/weka_prediction_metric_crosscheck.csv
-- reports/tables/weka_error_by_grade_band.csv
-- reports/tables/weka_missing_prediction_summary.csv
-- reports/figures/weka_predictions_early.png, weka_predictions_intermediate.png, weka_predictions_late.png
-- reports/figures/weka_residuals_early.png, weka_residuals_intermediate.png, weka_residuals_late.png
-- reports/figures/weka_mae_by_grade_band.png
+- experiments/weka/results/tables/weka_oof_predictions.csv
+- experiments/weka/results/tables/weka_prediction_diagnostic_metrics.csv
+- experiments/weka/results/tables/weka_prediction_metric_crosscheck.csv
+- experiments/weka/results/tables/weka_error_by_grade_band.csv
+- experiments/weka/results/tables/weka_missing_prediction_summary.csv
+- figures/weka_predictions_early.png, weka_predictions_intermediate.png, weka_predictions_late.png
+- figures/weka_residuals_early.png, weka_residuals_intermediate.png, weka_residuals_late.png
+- figures/weka_mae_by_grade_band.png
 
 The missing-to-zero scoring rule is inferred empirically from the Weka output: it matches the canonical logged metrics to printed precision. Preserve raw logs if using a different Weka version.

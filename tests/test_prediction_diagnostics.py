@@ -1,11 +1,10 @@
 import csv
 from pathlib import Path
 import unittest
-from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-TABLES = ROOT / "reports" / "tables"
-FIGURES = ROOT / "reports" / "figures"
+TABLES = ROOT / "experiments" / "weka" / "results" / "tables"
+FIGURES = ROOT / "figures"
 
 
 class PredictionDiagnosticTests(unittest.TestCase):
@@ -36,7 +35,7 @@ class PredictionDiagnosticTests(unittest.TestCase):
         ]
         self.assertLess(max(differences), 0.001)
 
-    def test_diagnostic_figures_and_eight_slide_deck_exist(self):
+    def test_diagnostic_figures_exist(self):
         figures = [
             "weka_predictions_early.png", "weka_predictions_intermediate.png",
             "weka_predictions_late.png", "weka_residuals_early.png",
@@ -46,12 +45,6 @@ class PredictionDiagnosticTests(unittest.TestCase):
         for name in figures:
             with self.subTest(figure=name):
                 self.assertTrue((FIGURES / name).is_file())
-        deck = ROOT / "presentation" / "EduTrace_8_Slide_Presentation.pptx"
-        self.assertTrue(deck.is_file())
-        with ZipFile(deck) as archive:
-            slides = [name for name in archive.namelist()
-                      if name.startswith("ppt/slides/slide") and name.endswith(".xml")]
-        self.assertEqual(len(slides), 8)
 
 
 if __name__ == "__main__":

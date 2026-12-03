@@ -37,11 +37,11 @@ For nominal variables, eta-squared summarizes the share of observed G3 variance 
 
 ## Generated artifacts
 
-- `reports/figures/numeric_correlation_matrix.png` — full Pearson matrix.
-- `reports/figures/g3_numeric_feature_associations.png` — numeric/ordinal rank associations with G3.
-- `reports/figures/g3_categorical_associations.png` — nominal-feature eta-squared summaries.
-- `reports/tables/numeric_pearson_correlation_matrix.csv` and `numeric_spearman_correlation_matrix.csv`.
-- `reports/tables/numeric_feature_associations_with_g3.csv` and `categorical_feature_associations_with_g3.csv`.
+- `figures/numeric_correlation_matrix.png` — full Pearson matrix.
+- `figures/g3_numeric_feature_associations.png` — numeric/ordinal rank associations with G3.
+- `figures/g3_categorical_associations.png` — nominal-feature eta-squared summaries.
+- `experiments/weka/results/tables/numeric_pearson_correlation_matrix.csv` and `numeric_spearman_correlation_matrix.csv`.
+- `experiments/weka/results/tables/numeric_feature_associations_with_g3.csv` and `categorical_feature_associations_with_g3.csv`.
 
 ## Cautions
 
