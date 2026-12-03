@@ -1,6 +1,6 @@
 # EduTrace — presentation and team handoff
 
-> Purpose: this document is the presentation team's technical source of truth. It explains what was implemented, how to reproduce it, what the results mean, and what must not be claimed. It is documentation, not a slide deck.
+> Purpose: this document is the presentation team's technical source of truth. It explains what was implemented, how to reproduce it, what the results mean, and what must not be claimed. It is documentation, not a slide deck. For a ready-to-build slide sequence and speaker timing, start with the [presentation brief](PRESENTATION_BRIEF.md).
 
 ## 1. Project at a glance
 
@@ -215,9 +215,7 @@ Do not spend the presentation reading every table cell. Highlight the trend acro
 
 ## 11. Project state and Git
 
-The work is committed locally on branch `main`; latest documentation changes may add a further commit after this handoff is refreshed.
-
-At the last check, the working tree was clean. No Git remote is configured, so the commits have not been pushed to a shared remote.
+The implementation, 27 Weka evaluations, aggregated results, figures and technical documentation are present in the local repository on branch `main`. No Git remote is configured yet, so the repository has not been published to GitHub.
 
 ## 12. Source and supporting documents
 

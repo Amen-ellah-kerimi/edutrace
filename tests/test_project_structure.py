@@ -12,6 +12,8 @@ class ProjectStructureTests(unittest.TestCase):
             "docs/dataset.md",
             "docs/experimental_protocol.md",
             "docs/README.md",
+            "docs/PRESENTATION_BRIEF.md",
+            "docs/presentation_handoff.md",
             "docs/architecture.md",
             "docs/dataset_card.md",
             "docs/evaluation.md",

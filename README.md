@@ -96,7 +96,7 @@ See [Reproducibility](docs/reproducibility.md) for tested versions, environment 
 
 ## Documentation map
 
-Start with **[the documentation index](docs/README.md)**.
+Start with **[the documentation index](docs/README.md)**. If you are preparing the oral presentation, begin with the **[slide-building brief](docs/PRESENTATION_BRIEF.md)** and then use the [detailed presentation handoff](docs/presentation_handoff.md).
 
 - [Architecture and data flow](docs/architecture.md)
 - [Dataset card](docs/dataset_card.md) and [full data dictionary](docs/dataset.md)

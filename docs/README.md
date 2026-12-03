@@ -10,7 +10,7 @@ This directory is the canonical technical documentation for the project. Start h
 | Studying the data | [Dataset card](dataset_card.md) → [Data dictionary](dataset.md) → [Exploratory analysis](../reports/tables/exploratory_analysis.md) |
 | Reproducing experiments | [Experimental protocol](experimental_protocol.md) → [Experiment registry](experiments/README.md) → [Weka guide](../experiments/weka/README.md) |
 | Evaluating model claims | [Model cards](model_cards/README.md) → [Results and evaluation](evaluation.md) → [Responsible use](responsible_use.md) |
-| Preparing the oral presentation | [Presentation handoff](presentation_handoff.md) → [Full project report](../reports/project_report.md) |
+| Preparing the oral presentation | [Slide-building brief](PRESENTATION_BRIEF.md) → [Presentation handoff](presentation_handoff.md) → [Full project report](../reports/project_report.md) |
 
 ## Documentation inventory
 
@@ -24,6 +24,7 @@ This directory is the canonical technical documentation for the project. Start h
 - [Reproducibility and environment](reproducibility.md)
 - [Responsible use, risks and limitations](responsible_use.md)
 - [Decision log](decision_log.md)
+- [Slide-building brief](PRESENTATION_BRIEF.md)
 - [Presentation handoff](presentation_handoff.md)
 - [Full technical report](../reports/project_report.md)
 
